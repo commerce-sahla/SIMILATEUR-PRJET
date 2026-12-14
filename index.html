@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commerce Sahla | دراسة جدوى مشاريع التسمين وبناء اللازاري واستيراد العجول</title>
+    <!-- تحميل خط Cairo العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        agroDark: '#1b4332',
+                        agroLight: '#2d6a4f',
+                        agroSand: '#d4a373',
+                        agroBg: '#f4f7f5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f7f5;
+            color: #1f2937;
+        }
+        /* تنسيق الطباعة وتصدير PDF */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+            .print-full {
+                width: 100% !important;
+                max-width: 100% !important;
+                grid-column: span 12 / span 12 !important;
+            }
+            .shadow-md, .shadow-lg, .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+            }
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- رأس الصفحة (Header) -->
+    <header class="bg-gradient-to-l from-agroDark to-agroLight text-white shadow-lg border-b-4 border-agroSand">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-right">
+                <div class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-agroSand mb-2 border border-agroSand/30">
+                    <span>🇲🇦</span>
+                    <span>منصة دراسة الجدوى الفلاحية المتكاملة</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    🐄 Commerce Sahla | دراسة جدوى مشاريع التسمين واللازاري
+                </h1>
+                <p class="text-emerald-100 text-sm sm:text-base mt-1">
+                    حساب تكلفة بناء الكوري/اللازاري، تجهيز الأرض، دعم الدولة، واستيراد العجول من أوروبا
+                </p>
+            </div>
+            <div class="no-print flex items-center gap-2">
+                <button onclick="resetDefaults()" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl border border-white/20 transition flex items-center gap-2">
+                    <span>🔄</span>
+                    <span>إعادة ضبط القيم الافتراضية</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- العمود الأيمن: مدخلات المشروع (4 أقسام تفاعلية) -->
+            <div class="lg:col-span-6 space-y-6 no-print">
+
+                <!-- القسم 1: معطيات الأرض والبناء -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-agroDark p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                        <h2 class="text-lg font-extrabold text-agroDark flex items-center gap-2">
+                            <span class="bg-agroDark text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm">1</span>
+                            <span>معطيات الأرض والبناء (كوري أو لازاري ONSSA)</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">نوع المشروع</label>
+                            <select id="projectType" onchange="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-gray-800 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                                <option value="lazaret">محجر صحي (Lazaret ONSSA) + كوري</option>
+                                <option value="stable">كوري تسمين عادي (Étable d'engraissement)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">المساحة الإجمالية للأرض (هكتار)</label>
+                            <input type="number" id="landHa" value="2" step="0.5" min="0.1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">المساحة المغطاة للكوري (متر مربع m²)</label>
+                            <input type="number" id="barnSqm" value="1000" step="50" min="50" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">تكلفة بناء المتر المربع (درهم/m²)</label>
+                            <input type="number" id="buildCostSqm" value="950" step="50" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">تجهيزات إضافية (سياج، ميزان، تعقيم، مخزن) - درهم</label>
+                            <input type="number" id="extraEquip" value="150000" step="10000" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- شارة الطاقة الاستيعابية الديناميكية -->
+                    <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-agroDark font-bold text-xs sm:text-sm">
+                            <span>📐</span>
+                            <span id="capacityBadge">الطاقة الاستيعابية التقديرية: 200 رأس (5 m²/رأس)</span>
+                        </div>
+                        <button type="button" onclick="syncHeadCount()" class="text-xs bg-agroDark hover:bg-agroLight text-white font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                            اعتماد العدد للقطيع
+                        </button>
+                    </div>
+                </section>
+
+                <!-- القسم 2: تجهيز الأرض والبئر والتقطير ودعم الدولة -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-agroSand p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                        <h2 class="text-lg font-extrabold text-agroDark flex items-center gap-2">
+                            <span class="bg-agroSand text-agroDark w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm font-extrabold">2</span>
+                            <span>تجهيز الأرض (البئر والتقطير) ودعم الدولة (FDA)</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">حفر البئر + المضخة والطاقة الشمسية (درهم)</label>
+                            <input type="number" id="wellCost" value="120000" step="5000" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">تكلفة السقي بالتقطير للهكتار الواحد (درهم/Ha)</label>
+                            <input type="number" id="dripCostHa" value="35000" step="2000" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">نسبة دعم الدولة للتقطير (%)</label>
+                            <input type="number" id="dripSubPct" value="80" min="0" max="100" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-emerald-700 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">نسبة دعم الدولة لبناء وتجهيز الكوري (%)</label>
+                            <input type="number" id="barnSubPct" value="25" min="0" max="100" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-emerald-700 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+                    </div>
+
+                    <p class="mt-3 text-xs text-gray-500 leading-relaxed bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5">
+                        💡 <strong>تنبيه قانوني:</strong> الاستفادة من دعم صندوق التنمية الفلاحية (FDA) تتطلب الحصول على <strong>الموافقة القبلية (Accord Préalable)</strong> من الشباك الوحيد قبل الشروع في البناء أو التجهيز، وتخضع لسقوف الدعم المحددة.
+                    </p>
+                </section>
+
+                <!-- القسم 3: استيراد العجول من أوروبا -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-agroLight p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                        <h2 class="text-lg font-extrabold text-agroDark flex items-center gap-2">
+                            <span class="bg-agroLight text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm">3</span>
+                            <span>استيراد العجول من أوروبا (من المورد إلى الكوري)</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">دولة المورد الأوروبي (تحديث تلقائي لمتوسط الشحن والسعر)</label>
+                            <select id="originCountry" onchange="updateOriginDefaults()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-gray-800 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                                <option value="spain" data-freight="1400" data-price="4.1">🇪🇸 إسبانيا (شحن سريع عبر طنجة المتوسط)</option>
+                                <option value="france" data-freight="2200" data-price="4.3">🇫🇷 فرنسا (سلالات شارولي / ليموزين / بلون داكيتان)</option>
+                                <option value="portugal" data-freight="1600" data-price="4.0">🇵🇹 البرتغال</option>
+                                <option value="ireland" data-freight="2800" data-price="3.9">🇮🇪 إيرلندا (شحن بحري مباشر)</option>
+                                <option value="italy" data-freight="2400" data-price="4.2">🇮🇹 إيطاليا</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">عدد العجول المستوردة (رأس)</label>
+                            <input type="number" id="headCount" value="200" min="1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">متوسط وزن العجل عند الشراء (كلغ)</label>
+                            <input type="number" id="buyWeight" value="300" step="10" min="50" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">ثمن الكيلو عند المورد الأوروبي (€/kg)</label>
+                            <input type="number" id="euroPriceKg" value="4.1" step="0.1" min="0.1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">سعر صرف الأورو (درهم/€)</label>
+                            <input type="number" id="euroRate" value="10.8" step="0.1" min="1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">النقل الدولي + التأمين + التعشير للرأس الواحد (درهم)</label>
+                            <input type="number" id="freightPerHead" value="1400" step="100" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- القسم 4: مصاريف دورة التسمين والعلف واليد العاملة -->
+                <section class="bg-white rounded-2xl shadow-sm border border-gray-200 border-t-4 border-t-agroDark p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                        <h2 class="text-lg font-extrabold text-agroDark flex items-center gap-2">
+                            <span class="bg-agroDark text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm">4</span>
+                            <span>مصاريف دورة التسمين (العلف، اليد العاملة، البيع)</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">مدة دورة التسمين (يوم)</label>
+                            <input type="number" id="cycleDays" value="140" step="10" min="30" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">معدل الزيادة اليومية (GMQ - كلغ/يوم)</label>
+                            <input type="number" id="adg" value="1.5" step="0.1" min="0.1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">تكلفة العلف اليومية للرأس الواحد (درهم/يوم)</label>
+                            <input type="number" id="feedCostDay" value="32" step="1" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">عدد العمال في الكوري</label>
+                            <input type="number" id="workersCount" value="3" min="1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">الأجر الشهري للعامل الواحد (درهم)</label>
+                            <input type="number" id="workerSalary" value="3500" step="100" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">مصاريف بيطرية + ماء وكهرباء للرأس/دورة (درهم)</label>
+                            <input type="number" id="vetPerHead" value="450" step="50" min="0" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">نسبة النفوق المتوقعة (%)</label>
+                            <input type="number" id="mortalityPct" value="1.5" step="0.5" min="0" max="50" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-red-600 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">ثمن البيع المتوقع للكيلو حي بالمغرب (درهم/kg)</label>
+                            <input type="number" id="sellPriceKg" value="54" step="1" min="1" oninput="calculateAll()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-emerald-700 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- العمود الأيسر: التقرير المالي المباشر ودراسة الجدوى -->
+            <div class="lg:col-span-6 print-full lg:sticky lg:top-6">
+                
+                <!-- بوابة جمع معطيات المستثمر (Lead Capture Gate) -->
+                <div id="leadGateCard" class="bg-white rounded-2xl shadow-lg border-2 border-agroSand p-6 sm:p-8 text-center no-print">
+                    <div class="w-16 h-16 bg-emerald-50 text-agroDark rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-200 shadow-sm">
+                        🔒
+                    </div>
+                    <span class="inline-block bg-agroSand/20 text-agroDark text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                        التقرير المالي ودراسة الجدوى جاهزة
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-agroDark mb-2">
+                        أدخل معلوماتك لإظهار التقرير المفصل وحساب الأرباح
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-6 max-w-md mx-auto leading-relaxed">
+                        تم حساب تكلفة البناء، الدعم المرتقب، استيراد العجول من أوروبا، وصافي الربح حسب معطياتك. أدخل بياناتك لتخصيص التقرير باسمك وتفعيله مجاناً.
+                    </p>
+
+                    <form id="leadCaptureForm" onsubmit="unlockReport(event)" class="text-right space-y-4 max-w-md mx-auto">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
+                            <input type="text" id="leadName" required placeholder="مثال: محمد العلوي" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">المدينة / الجهة <span class="text-red-500">*</span></label>
+                                <input type="text" id="leadCity" required placeholder="مثال: الجديدة / دكالة" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">رقم الهاتف / واتساب <span class="text-red-500">*</span></label>
+                                <input type="tel" id="leadPhone" required placeholder="06XXXXXXXX" dir="ltr" class="w-full text-right rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">وضعية الأرض / المشروع (اختياري)</label>
+                            <select id="leadStatus" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-gray-800 focus:border-agroDark focus:bg-white focus:outline-none transition">
+                                <option value="عندي أرض جاهزة">🌱 عندي أرض جاهزة للبناء أو التجهيز</option>
+                                <option value="كنقلب على أرض/كوري للكراء">🔍 كنقلب على أرض أو كوري/لازاري للكراء</option>
+                                <option value="بغيت ندخل فـ الگروباج">🚢 عندي كوري وبغيت ندخل فـ الگروباج ديال الاستيراد</option>
+                                <option value="كنقلب على تمويل بنكي">🏦 محتاج مواكبة فـ ملف التمويل والدعم (FDA)</option>
+                            </select>
+                        </div>
+
+                        <div id="leadErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2.5 text-center"></div>
+
+                        <button type="submit" class="w-full bg-gradient-to-l from-agroDark to-agroLight hover:opacity-95 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base mt-2">
+                            <span>🔓</span>
+                            <span>إظهار التقرير المفصل وحساب الأرباح</span>
+                        </button>
+                    </form>
+
+                    <!-- معاينة ضبابية تشويقية للتقرير -->
+                    <div class="mt-6 pt-5 border-t border-gray-100 select-none pointer-events-none opacity-60 blur-[3px]" aria-hidden="true">
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-2">
+                            <span>صافي تكلفة التجهيز والبناء:</span>
+                            <span>1,185,000 DH</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-2">
+                            <span>تكلفة القطيع واصل للكوري:</span>
+                            <span>2,936,800 DH</span>
+                        </div>
+                        <div class="bg-agroDark text-white rounded-xl p-3 text-center">
+                            <span class="text-xs block">صافي الربح التقديري للدورة</span>
+                            <span class="text-lg font-extrabold">645,000 DH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التقرير المالي الكامل (مخفي حتى يتم إدخال المعلومات) -->
+                <div id="reportContainer" class="hidden bg-white rounded-2xl shadow-md border border-gray-200 border-t-4 border-t-agroDark p-5 sm:p-6 transition-all duration-300">
+                    
+                    <!-- شارة ترحيبية مخصصة باسم المستثمر تظهر في التقرير والطباعة -->
+                    <div id="personalizedBanner" class="mb-4 bg-emerald-50/90 border border-emerald-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold text-emerald-700 block">وثيقة دراسة جدوى أولية مخصصة</span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-agroDark" id="reportClientHeader">
+                                دراسة جدوى خاصة بالسيد: -
+                            </h3>
+                        </div>
+                        <button type="button" onclick="editLeadInfo()" class="no-print text-xs text-agroLight hover:text-agroDark underline font-bold">
+                            تعديل بياناتي
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-4 mb-5">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-agroDark flex items-center gap-2">
+                                <span>📊</span>
+                                <span>التقرير المالي ودراسة الجدوى المفصلة</span>
+                            </h2>
+                            <p class="text-xs text-gray-500 mt-0.5" id="reportSubtitle">ملخص شامل للاستثمار وتكاليف الدورة التسمينية (200 رأس)</p>
+                        </div>
+                        <span class="bg-agroSand/20 text-agroDark text-xs font-extrabold px-3 py-1 rounded-full border border-agroSand/40" id="reportTypeTag">
+                            محجر صحي Lazaret ONSSA
+                        </span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- البطاقة 1: استثمار البناء وتجهيز الأرض (CAPEX) -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h3 class="text-sm font-extrabold text-agroDark mb-2.5 flex items-center gap-1.5">
+                                <span>🏗️</span>
+                                <span>أولاً: استثمار البناء وتجهيز الأرض (CAPEX)</span>
+                            </h3>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">تكلفة بناء الكوري/اللازاري والتجهيزات:</span>
+                                    <span class="font-bold text-gray-900" id="resBuildTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">تكلفة البئر والطاقة الشمسية والتقطير:</span>
+                                    <span class="font-bold text-gray-900" id="resLandTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300 text-emerald-700 font-semibold">
+                                    <span>(-) دعم الدولة التقديري (الكوري + التقطير):</span>
+                                    <span class="font-bold" id="resSubsidyTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between pt-2 text-sm sm:text-base font-extrabold text-agroDark">
+                                    <span>صافي تكلفة التجهيز والبناء بعد الدعم:</span>
+                                    <span id="resNetCapex">0 DH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة 2: تكلفة استيراد القطيع إلى باب الكوري -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h3 class="text-sm font-extrabold text-agroDark mb-2.5 flex items-center gap-1.5">
+                                <span>🚢</span>
+                                <span>ثانياً: تكلفة استيراد القطيع إلى باب الكوري</span>
+                            </h3>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">ثمن شراء العجول من <strong id="resCountryName" class="text-gray-800">إسبانيا</strong>:</span>
+                                    <span class="font-bold text-gray-900" id="resPurchaseTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">مصاريف الشحن الدولي، التأمين والعبور:</span>
+                                    <span class="font-bold text-gray-900" id="resFreightTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between pt-2 text-sm sm:text-base font-extrabold text-agroDark">
+                                    <span>إجمالي تكلفة القطيع واصل للكوري (<span id="resLandedPerHead" class="text-agroLight">0</span> DH/رأس):</span>
+                                    <span id="resLandedTotal">0 DH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة 3: مصاريف دورة التسمين (OPEX) -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h3 class="text-sm font-extrabold text-agroDark mb-2.5 flex items-center gap-1.5">
+                                <span>🌾</span>
+                                <span>ثالثاً: مصاريف دورة التسمين (<span id="resDaysLabel">140</span> يوم)</span>
+                            </h3>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">تكلفة الأعلاف الإجمالية للدورة:</span>
+                                    <span class="font-bold text-gray-900" id="resFeedTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">مصاريف اليد العاملة طيلة الدورة:</span>
+                                    <span class="font-bold text-gray-900" id="resLaborTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">المصاريف البيطرية والماء والكهرباء:</span>
+                                    <span class="font-bold text-gray-900" id="resVetTotal">0 DH</span>
+                                </div>
+                                <div class="flex justify-between pt-2 text-sm sm:text-base font-extrabold text-agroDark">
+                                    <span>إجمالي مصاريف التسيير في الدورة (OPEX):</span>
+                                    <span id="resOpexTotal">0 DH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة 4: المبيعات والأرباح المتوقعة -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h3 class="text-sm font-extrabold text-agroDark mb-2.5 flex items-center gap-1.5">
+                                <span>💰</span>
+                                <span>رابعاً: المبيعات وتكلفة الدورة الإجمالية</span>
+                            </h3>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">الوزن النهائي المتوقع للرأس الواحد:</span>
+                                    <span class="font-bold text-gray-900" id="resFinalWeight">0 kg</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">عدد الرؤوس المباعة (بعد خصم النفوق):</span>
+                                    <span class="font-bold text-gray-900" id="resSoldHeads">0 رأس</span>
+                                </div>
+                                <div class="flex justify-between py-1 border-b border-dashed border-slate-300">
+                                    <span class="text-gray-600">إجمالي تكلفة الدورة (القطيع + العلف + التسيير):</span>
+                                    <span class="font-bold text-red-700" id="resCycleTotalCost">0 DH</span>
+                                </div>
+                                <div class="flex justify-between pt-2 text-sm sm:text-base font-extrabold text-emerald-800">
+                                    <span>إجمالي رقم المعاملات (المبيعات المتوقعة):</span>
+                                    <span id="resRevenue">0 DH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة صافي الربح المميزة -->
+                    <div class="mt-5 bg-gradient-to-l from-agroDark to-agroLight text-white rounded-2xl p-5 text-center shadow-lg border-2 border-agroSand/50">
+                        <p class="text-xs sm:text-sm font-semibold text-emerald-100">
+                            صافي الربح التقديري في الدورة الواحدة (قبل استهلاك البناء)
+                        </p>
+                        <div class="text-2xl sm:text-4xl font-extrabold my-1.5 tracking-tight" id="resNetProfit">
+                            0 DH
+                        </div>
+                        <div class="inline-block bg-white/15 px-4 py-1 rounded-full text-xs sm:text-sm font-bold text-agroSand" id="resProfitPerHead">
+                            الربح الصافي للرأس الواحد: 0 DH
+                        </div>
+                    </div>
+
+                    <!-- أزرار الطباعة وواتساب -->
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 no-print">
+                        <button type="button" onclick="window.print()" class="w-full bg-agroDark hover:bg-agroLight text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <span>🖨️</span>
+                            <span>طباعة / حفظ التقرير PDF</span>
+                        </button>
+                        <button type="button" onclick="sendWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe57] text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <span>📲</span>
+                            <span>إرسال ملخص عبر واتساب</span>
+                        </button>
+                    </div>
+
+                    <p class="mt-4 text-[11px] text-gray-400 text-center leading-relaxed">
+                        * هذه الأرقام تقديرية مبنية على المعطيات المدخلة وتخضع لتقلبات أسعار العلف والماشية في السوق الدولية والوطنية.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-gray-200 py-4 mt-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <div>
+                © 2026 <strong>Commerce Sahla</strong> — أداة مساعدة لاتخاذ القرار ودراسة جدوى مشاريع تربية وتسمين الأبقار بالمغرب.
+            </div>
+            <button type="button" onclick="exportLeadsCSV()" class="text-[11px] text-gray-400 hover:text-agroDark transition flex items-center gap-1" title="تحميل قائمة المهتمين المسجلين على هذا الجهاز">
+                <span>📋</span>
+                <span>سجل المهتمين (CSV)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- منطق الحسابات والتفاعل -->
+    <script>
+        let currentEstimatedCapacity = 200;
+        let currentLead = null;
+        const STORAGE_KEY_CURRENT = 'commerce_sahla_current_lead';
+        const STORAGE_KEY_LIST = 'commerce_sahla_leads_db';
+
+        // تنسيق الأرقام بالدرهم المغربي
+        function formatMAD(num) {
+            return Math.round(num).toLocaleString('fr-FR') + ' DH';
+        }
+
+        // التحقق من وجود بيانات مستخدم محفوظة مسبقاً
+        function checkSavedLead() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_CURRENT);
+                if (saved) {
+                    currentLead = JSON.parse(saved);
+                    if (currentLead && currentLead.name && currentLead.phone) {
+                        applyLeadToUI(currentLead);
+                    }
+                }
+            } catch (e) {
+                console.error('Error reading localStorage:', e);
+            }
+        }
+
+        // إظهار التقرير وتحديث الترويسة باسم الزبون
+        function applyLeadToUI(lead) {
+            document.getElementById('leadGateCard').classList.add('hidden');
+            document.getElementById('reportContainer').classList.remove('hidden');
+            document.getElementById('reportClientHeader').innerText = `دراسة جدوى خاصة بالسيد(ة): ${lead.name} — ${lead.city}`;
+            
+            // تعبئة الحقول في حال أراد التعديل لاحقاً
+            document.getElementById('leadName').value = lead.name || '';
+            document.getElementById('leadCity').value = lead.city || '';
+            document.getElementById('leadPhone').value = lead.phone || '';
+            if (lead.status) {
+                document.getElementById('leadStatus').value = lead.status;
+            }
+        }
+
+        // فتح قفل التقرير بعد إدخال البيانات
+        function unlockReport(event) {
+            event.preventDefault();
+            const name = document.getElementById('leadName').value.trim();
+            const city = document.getElementById('leadCity').value.trim();
+            const phone = document.getElementById('leadPhone').value.trim();
+            const status = document.getElementById('leadStatus').value;
+            const errorEl = document.getElementById('leadErrorMsg');
+
+            if (name.length < 3 || city.length < 2 || phone.length < 8) {
+                errorEl.innerText = 'يرجى إدخال الاسم الكامل، المدينة، ورقم هاتف صحيح لإظهار التقرير.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+
+            const leadData = {
+                name,
+                city,
+                phone,
+                status,
+                heads: document.getElementById('headCount').value,
+                projectType: document.getElementById('projectType').value,
+                date: new Date().toLocaleString('fr-FR')
+            };
+
+            currentLead = leadData;
+
+            try {
+                localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(leadData));
+                const existingList = JSON.parse(localStorage.getItem(STORAGE_KEY_LIST) || '[]');
+                existingList.push(leadData);
+                localStorage.setItem(STORAGE_KEY_LIST, JSON.stringify(existingList));
+            } catch (e) {
+                console.error('Error saving lead:', e);
+            }
+
+            applyLeadToUI(leadData);
+            calculateAll();
+        }
+
+        // السماح بتعديل بيانات المستخدم
+        function editLeadInfo() {
+            document.getElementById('reportContainer').classList.add('hidden');
+            document.getElementById('leadGateCard').classList.remove('hidden');
+        }
+
+        // تصدير سجل المهتمين المحفوظ محلياً بصيغة CSV
+        function exportLeadsCSV() {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY_LIST) || '[]');
+                if (!list.length) {
+                    const footerBtn = document.querySelector('footer button span:last-child');
+                    const originalText = footerBtn.innerText;
+                    footerBtn.innerText = 'لا توجد بيانات مسجلة بعد';
+                    setTimeout(() => { footerBtn.innerText = originalText; }, 2500);
+                    return;
+                }
+
+                let csvContent = '\uFEFF' + 'التاريخ,الاسم الكامل,المدينة,رقم الهاتف,وضعية المشروع,عدد الرؤوس,نوع المشروع\n';
+                list.forEach(item => {
+                    const row = [
+                        `"${item.date || ''}"`,
+                        `"${item.name || ''}"`,
+                        `"${item.city || ''}"`,
+                        `"${item.phone || ''}"`,
+                        `"${item.status || ''}"`,
+                        `"${item.heads || ''}"`,
+                        `"${item.projectType || ''}"`
+                    ].join(',');
+                    csvContent += row + '\n';
+                });
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.setAttribute('href', url);
+                link.setAttribute('download', `commerce_sahla_leads_${new Date().toISOString().slice(0,10)}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                console.error('CSV export failed:', e);
+            }
+        }
+
+        // تحديث المعطيات الافتراضية عند تغيير الدولة الأوروبية
+        function updateOriginDefaults() {
+            const select = document.getElementById('originCountry');
+            const selected = select.options[select.selectedIndex];
+            document.getElementById('freightPerHead').value = selected.getAttribute('data-freight');
+            document.getElementById('euroPriceKg').value = selected.getAttribute('data-price');
+            calculateAll();
+        }
+
+        // مزامنة عدد القطيع مع الطاقة الاستيعابية للكوري
+        function syncHeadCount() {
+            if (currentEstimatedCapacity > 0) {
+                document.getElementById('headCount').value = currentEstimatedCapacity;
+                calculateAll();
+            }
+        }
+
+        // إعادة ضبط القيم الافتراضية
+        function resetDefaults() {
+            document.getElementById('projectType').value = 'lazaret';
+            document.getElementById('landHa').value = 2;
+            document.getElementById('barnSqm').value = 1000;
+            document.getElementById('buildCostSqm').value = 950;
+            document.getElementById('extraEquip').value = 150000;
+            document.getElementById('wellCost').value = 120000;
+            document.getElementById('dripCostHa').value = 35000;
+            document.getElementById('dripSubPct').value = 80;
+            document.getElementById('barnSubPct').value = 25;
+            document.getElementById('originCountry').value = 'spain';
+            document.getElementById('headCount').value = 200;
+            document.getElementById('buyWeight').value = 300;
+            document.getElementById('euroPriceKg').value = 4.1;
+            document.getElementById('euroRate').value = 10.8;
+            document.getElementById('freightPerHead').value = 1400;
+            document.getElementById('cycleDays').value = 140;
+            document.getElementById('adg').value = 1.5;
+            document.getElementById('feedCostDay').value = 32;
+            document.getElementById('workersCount').value = 3;
+            document.getElementById('workerSalary').value = 3500;
+            document.getElementById('vetPerHead').value = 450;
+            document.getElementById('mortalityPct').value = 1.5;
+            document.getElementById('sellPriceKg').value = 54;
+            calculateAll();
+        }
+
+        // الدالة الرئيسية لحساب جميع المؤشرات المالية والتقنية
+        function calculateAll() {
+            try {
+                // 1. الأرض والبناء
+                const pType = document.getElementById('projectType').value;
+                const landHa = parseFloat(document.getElementById('landHa').value) || 0;
+                const barnSqm = parseFloat(document.getElementById('barnSqm').value) || 0;
+                const buildCostSqm = parseFloat(document.getElementById('buildCostSqm').value) || 0;
+                const extraEquip = parseFloat(document.getElementById('extraEquip').value) || 0;
+
+                // معيار المساحة للرأس حسب نوع المشروع (5 م² للازاري و 4.5 م² للكوري العادي)
+                const sqmPerHead = pType === 'lazaret' ? 5 : 4.5;
+                currentEstimatedCapacity = Math.floor(barnSqm / sqmPerHead);
+                document.getElementById('capacityBadge').innerText = `الطاقة الاستيعابية التقديرية: ${currentEstimatedCapacity} رأس (${sqmPerHead} m²/رأس)`;
+                document.getElementById('reportTypeTag').innerText = pType === 'lazaret' ? 'محجر صحي Lazaret ONSSA' : 'كوري تسمين عادي';
+
+                const buildTotal = (barnSqm * buildCostSqm) + extraEquip;
+
+                // 2. تجهيز الأرض والدعم (FDA)
+                const wellCost = parseFloat(document.getElementById('wellCost').value) || 0;
+                const dripCostHa = parseFloat(document.getElementById('dripCostHa').value) || 0;
+                const dripTotal = landHa * dripCostHa;
+                const landTotal = wellCost + dripTotal;
+
+                const dripSubPct = (parseFloat(document.getElementById('dripSubPct').value) || 0) / 100;
+                const barnSubPct = (parseFloat(document.getElementById('barnSubPct').value) || 0) / 100;
+
+                const subsidyTotal = (dripTotal * dripSubPct) + (buildTotal * barnSubPct);
+                const netCapex = (buildTotal + landTotal) - subsidyTotal;
+
+                // 3. استيراد العجول من أوروبا
+                const countrySelect = document.getElementById('originCountry');
+                const countryText = countrySelect.options[countrySelect.selectedIndex].text;
+                const countryName = countryText.replace(/^[^\s]+\s/, '').split(' ')[0];
+                const headCount = parseInt(document.getElementById('headCount').value) || 0;
+                const buyWeight = parseFloat(document.getElementById('buyWeight').value) || 0;
+                const euroPriceKg = parseFloat(document.getElementById('euroPriceKg').value) || 0;
+                const euroRate = parseFloat(document.getElementById('euroRate').value) || 0;
+                const freightPerHead = parseFloat(document.getElementById('freightPerHead').value) || 0;
+
+                const purchaseTotal = headCount * buyWeight * euroPriceKg * euroRate;
+                const freightTotal = headCount * freightPerHead;
+                const landedTotal = purchaseTotal + freightTotal;
+                const landedPerHead = headCount > 0 ? (landedTotal / headCount) : 0;
+
+                // 4. دورة التسمين (OPEX)
+                const cycleDays = parseInt(document.getElementById('cycleDays').value) || 0;
+                const adg = parseFloat(document.getElementById('adg').value) || 0;
+                const feedCostDay = parseFloat(document.getElementById('feedCostDay').value) || 0;
+                const workersCount = parseInt(document.getElementById('workersCount').value) || 0;
+                const workerSalary = parseFloat(document.getElementById('workerSalary').value) || 0;
+                const vetPerHead = parseFloat(document.getElementById('vetPerHead').value) || 0;
+                const mortalityPct = (parseFloat(document.getElementById('mortalityPct').value) || 0) / 100;
+                const sellPriceKg = parseFloat(document.getElementById('sellPriceKg').value) || 0;
+
+                const feedTotal = headCount * cycleDays * feedCostDay;
+                const months = cycleDays / 30;
+                const laborTotal = workersCount * workerSalary * months;
+                const vetTotal = headCount * vetPerHead;
+                const opexTotal = feedTotal + laborTotal + vetTotal;
+
+                // المبيعات والأرباح
+                const finalWeight = buyWeight + (cycleDays * adg);
+                const soldHeads = Math.floor(headCount * (1 - mortalityPct));
+                const revenue = soldHeads * finalWeight * sellPriceKg;
+                const cycleTotalCost = landedTotal + opexTotal;
+                const netProfit = revenue - cycleTotalCost;
+                const profitPerHead = headCount > 0 ? (netProfit / headCount) : 0;
+
+                // تحديث عناصر الواجهة
+                document.getElementById('reportSubtitle').innerText = `ملخص شامل للاستثمار وتكاليف الدورة التسمينية (${headCount} رأس - ${cycleDays} يوم)`;
+                document.getElementById('resBuildTotal').innerText = formatMAD(buildTotal);
+                document.getElementById('resLandTotal').innerText = formatMAD(landTotal);
+                document.getElementById('resSubsidyTotal').innerText = formatMAD(subsidyTotal);
+                document.getElementById('resNetCapex').innerText = formatMAD(netCapex);
+
+                document.getElementById('resCountryName').innerText = countryName;
+                document.getElementById('resPurchaseTotal').innerText = formatMAD(purchaseTotal);
+                document.getElementById('resFreightTotal').innerText = formatMAD(freightTotal);
+                document.getElementById('resLandedTotal').innerText = formatMAD(landedTotal);
+                document.getElementById('resLandedPerHead').innerText = Math.round(landedPerHead).toLocaleString('fr-FR');
+
+                document.getElementById('resDaysLabel').innerText = cycleDays;
+                document.getElementById('resFeedTotal').innerText = formatMAD(feedTotal);
+                document.getElementById('resLaborTotal').innerText = formatMAD(laborTotal);
+                document.getElementById('resVetTotal').innerText = formatMAD(vetTotal);
+                document.getElementById('resOpexTotal').innerText = formatMAD(opexTotal);
+
+                document.getElementById('resFinalWeight').innerText = Math.round(finalWeight) + ' kg';
+                document.getElementById('resSoldHeads').innerText = soldHeads + ' رأس';
+                document.getElementById('resRevenue').innerText = formatMAD(revenue);
+                document.getElementById('resCycleTotalCost').innerText = formatMAD(cycleTotalCost);
+
+                const profitEl = document.getElementById('resNetProfit');
+                profitEl.innerText = formatMAD(netProfit);
+                profitEl.className = netProfit >= 0
+                    ? 'text-2xl sm:text-4xl font-extrabold my-1.5 tracking-tight text-white'
+                    : 'text-2xl sm:text-4xl font-extrabold my-1.5 tracking-tight text-red-300';
+
+                document.getElementById('resProfitPerHead').innerText = `الربح الصافي للرأس الواحد: ${formatMAD(profitPerHead)}`;
+            } catch (error) {
+                console.error('خطأ في الحساب:', error);
+            }
+        }
+
+        // إرسال ملخص الدراسة عبر واتساب
+        function sendWhatsApp() {
+            const heads = document.getElementById('headCount').value;
+            const country = document.getElementById('resCountryName').innerText;
+            const capex = document.getElementById('resNetCapex').innerText;
+            const landed = document.getElementById('resLandedTotal').innerText;
+            const opex = document.getElementById('resOpexTotal').innerText;
+            const revenue = document.getElementById('resRevenue').innerText;
+            const profit = document.getElementById('resNetProfit').innerText;
+
+            const clientInfo = currentLead
+                ? `*بيانات المستثمر:*%0A` +
+                  `• الاسم: ${currentLead.name}%0A` +
+                  `• المدينة: ${currentLead.city}%0A` +
+                  `• الهاتف: ${currentLead.phone}%0A` +
+                  `• الوضعية: ${currentLead.status}%0A%0A`
+                : '';
+
+            const msg = `*ملخص دراسة جدوى مشروع تسمين العجول (Commerce Sahla)*%0A%0A` +
+                        clientInfo +
+                        `*تفاصيل المحاكاة المالية:*%0A` +
+                        `• عدد الرؤوس المستوردة: ${heads} رأس (${country})%0A` +
+                        `• صافي تكلفة البناء والتجهيز بعد الدعم: ${capex}%0A` +
+                        `• تكلفة استيراد القطيع واصل للكوري: ${landed}%0A` +
+                        `• مصاريف الدورة (علف ويد عاملة): ${opex}%0A` +
+                        `• المبيعات المتوقعة: ${revenue}%0A` +
+                        `• صافي الربح التقديري للدورة: *${profit}*%0A%0A` +
+                        `للمزيد من التفاصيل والمواكبة: 078912849`;
+
+            window.open(`https://wa.me/21278912849?text=${msg}`, '_blank');
+        }
+
+        // تشغيل الحساب التلقائي والتحقق من بيانات المستخدم عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            checkSavedLead();
+            calculateAll();
+        });
+    </script>
+</body>
+</html>
